@@ -6,7 +6,7 @@ export type CoreTestGroupId = QuizTopicId;
 
 /**
  * The facet data lives in `home-facets.ts` as a registry-free module so the
- * homepage can render facets without pulling the 193-entry registry into its
+ * homepage can render facets without pulling the questionnaire registry into its
  * client bundle. Everything here derives from it.
  */
 export type CoreTestGroup = HomeFacet;
@@ -31,18 +31,6 @@ export const FEATURED_CORE_TEST_IDS = [
 
 export const CORE_TEST_SET = new Set(CORE_TEST_IDS);
 const coreGroupByTestId = new Map(CORE_TEST_GROUPS.flatMap((group) => group.ids.map((id) => [id, group] as const)));
-
-export const SENSITIVE_TEST_IDS = new Set([
-  "anxiety",
-  "depression",
-  "ocd",
-  "phobia",
-  "death-anxiety",
-  "existential-anxiety",
-  "grief-processing",
-  "body-image",
-  "social-anxiety",
-]);
 
 export function getCoreTests(ids: string[] = CORE_TEST_IDS): TestRegistryEntry[] {
   return ids

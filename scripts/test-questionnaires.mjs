@@ -20,7 +20,8 @@ function storageFixture(entries = {}) {
 
 test("all 16 public questionnaires retain their scoring and bilingual result content", async () => {
   assert.equal(questionnaires.QUIZ_CATALOG.length, 16);
-  assert.equal(questionnaires.INTERNAL_QUIZ_CATALOG.length, 193);
+  assert.equal(questionnaires.INTERNAL_QUIZ_CATALOG.length, 16);
+  assert.deepEqual([...questionnaires.INTERNAL_QUIZ_IDS].sort(), [...questionnaires.QUIZ_IDS].sort());
   for (const entry of questionnaires.QUIZ_CATALOG) {
     const definition = await questionnaires.loadQuizDefinition(entry.id);
     assert.ok(definition);
@@ -36,6 +37,13 @@ test("all 16 public questionnaires retain their scoring and bilingual result con
     }
     assert.throws(() => questionnaires.scoreQuiz(definition, [0]));
     assert.throws(() => questionnaires.scoreQuiz(definition, definition.questions.map(() => 99)));
+  }
+});
+
+test("retired questionnaires cannot be loaded through an old id", async () => {
+  for (const id of ["anxiety", "enneagram", "love-language", "zodiac-match"]) {
+    assert.equal(questionnaires.getQuizEntry(id), undefined);
+    assert.equal(await questionnaires.loadQuizDefinition(id), null);
   }
 });
 

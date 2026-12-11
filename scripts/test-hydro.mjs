@@ -71,6 +71,10 @@ test("release manifest matches every shipped file and template points at registe
   assert.ok(!bundle.includes("/api/auth/"));
   assert.ok(!bundle.includes("knowyourself.cc.cd"));
   const files = new Set(manifest.files.map((entry) => entry.file));
+  const actualFiles = readdirSync(output, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(output, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
+  assert.deepEqual(actualFiles.sort(), [...files, "manifest.json"].sort(), "Package must not retain obsolete questionnaire chunks");
   for (const entry of manifest.files.filter((entry) => entry.file.endsWith(".js"))) {
     const script = readFileSync(path.join(output, entry.file), "utf8");
     for (const match of script.matchAll(/["']\.\/([a-zA-Z0-9_-]+\.js)["']/g)) assert.ok(files.has(`public/${match[1]}`), `Missing chunk ${match[1]}`);

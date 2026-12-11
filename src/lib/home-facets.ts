@@ -3,7 +3,7 @@ import type { QuizTopicId } from "@/core/quiz/types";
 /**
  * The four homepage facets as pure data. This module deliberately imports no
  * registry and no catalog: the homepage renders it beside `QUIZ_CATALOG`
- * without dragging the 193-entry registry into the client bundle. Any facet
+ * without dragging the questionnaire registry into the client bundle. Any facet
  * here must keep its `ids` inside the public flagship set.
  */
 export interface HomeFacet {

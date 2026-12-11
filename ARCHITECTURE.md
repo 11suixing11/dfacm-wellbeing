@@ -7,7 +7,7 @@
 | `src/components/wellbeing/` | 现有休息工具、问卷目录、答题与结果 |
 | `src/lib/wellbeing.ts`、`relaxation.ts`、`soundscape.ts` | 复盘、练习与环境声 |
 | `src/lib/questionnaires.ts` | 问卷本机保存、旧回答读取及结果文案适配 |
-| `src/lib/tests/` | 原 193 份问卷内容与旧评分 |
+| `src/lib/tests/` | 保留的 16 份原问卷内容与旧评分 |
 | `src/lib/quiz-definitions/` | 16 份公开问卷标准定义 |
 | `src/core/quiz/` | 问卷目录、校验与三类评分适配 |
 | `integrations/hydro/` | Hydro 页面、模板和插件入口 |
