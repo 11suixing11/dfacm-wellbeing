@@ -132,7 +132,14 @@ export function WellbeingStation({ embedded = false, themeControl }: { embedded?
   }
 
   return (
-    <div className={`wb-shell${embedded ? " wb-shell--embedded" : ""}`} lang="zh-CN">
+    <div className={`wb-shell${embedded ? " wb-shell--embedded" : ""}`} lang="zh-CN" onClick={(event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      if (!link || !event.currentTarget.contains(link)) return;
+      event.stopPropagation();
+      const target = document.getElementById(link.getAttribute("href")!.slice(1));
+      if (target instanceof HTMLDetailsElement && event.currentTarget.contains(target)) target.open = true;
+    }}>
       {!embedded && <header className="wb-header"><div className="wb-header-inner">
         <a className="wb-brand" href="https://dfacm.xyz/" aria-label="返回 d&f算法网首页"><span className="wb-brand-symbol" aria-hidden="true">d<span>&</span>f</span><span>d&f算法网<small>练习之外，也照顾自己</small></span></a>
         <nav className="wb-nav" aria-label="休息站导航"><a href="#relax">坐一会儿</a><a href="#release">放下心事</a><a href="#play">随便玩玩</a><a href="#questionnaires">了解自己</a><a href="#more-tools">做题的感受</a></nav>
