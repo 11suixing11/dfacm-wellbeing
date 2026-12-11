@@ -45,3 +45,11 @@ Hydro PID `209446` → `236430`；评测、sandbox、Caddy 保持在线且 PID �
 补发后 Hydro PID `236430` → `237012`，其余服务及 addon 配置保持原样；十项服务内检查、246 个目标及全部 232 个资源路由复核通过。最终 manifest SHA-256 为 `01601a3eab6ca2ace438175b36d452a68e6b5b7ba9908666bcacb2f928fd615f`。最终公网源码包为 18,060,582 字节，SHA-256 `4100a82dcbddbc313e3fc22b45a1d434c41341d941e2e8fb33f036389ef01023`；它取代前一批源码包，前文旧哈希保留为发布历史。
 
 源仓库由 `11suixing11/know-yourself` 改名为 [11suixing11/dfacm-wellbeing](https://github.com/11suixing11/dfacm-wellbeing)，保留提交历史和 MIT 版权。README 已围绕休息站、问卷兼容、Hydro 集成、本机数据与本地预览重写；仓库主页指向生产休息站。GitHub Actions 仅验证和构建产物。
+
+## 最终验收
+
+最终生产版本在两组匿名 Chrome 会话完成七组功能检查：主站外壳与可选问卷、实际问卷分块与完成评分、明确保存/刷新后主动恢复/删除、原生深浅主题及 320–1920px 布局、真实训练与题目往返、挂载节点移除和恢复、返回地址校验与无 JavaScript 入口。关闭问卷后重新点击入口和带 `returnTo` 的分区跳转均通过。
+
+页面脚本错误、站内失败请求和网络写请求均为 0。真实题目页的第三方头像 `cn.gravatar.com` 有三次 DNS 解析失败，另有切页时取消的背景图请求；原始失败记录保留，没有把它们计为问卷资源失败。汇总为主仓库忽略目录 `qa/wellbeing-embedding-2026-12-11/production-browser-final.json`，不把匿名检查扩展为真实登录、编辑器、提交或完整原生 PJAX 的验收。
+
+源仓库功能提交 `8db9211`、兼容修复 `26def94` 已同步 GitHub，兼容修复的 [CI](https://github.com/11suixing11/dfacm-wellbeing/actions/runs/48736113140) 全部通过。主站发布副本提交 `73e1230` 已同步，原有工作区其他未提交工作保留。主站 [CI](https://github.com/11suixing11/dfacm-oj/actions/runs/48736357882) 的仓库、采集器和密钥检查通过，日历原有测试 `a broken data file falls back to the last good copy and flags itself` 仍因读取 `undefined.id` 失败；改动前的 CI 同样失败，本次没有改日历代码。
