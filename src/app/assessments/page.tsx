@@ -1,5 +1,5 @@
-import AssessmentCatalogPage from "@/components/assessments/assessment-catalog-page";
+import { redirect } from "next/navigation";
 
 export default function AssessmentsPage() {
-  return <AssessmentCatalogPage />;
+  redirect("/wellbeing/#questionnaires");
 }

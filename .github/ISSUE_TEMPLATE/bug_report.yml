@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in the Know Yourself platform.
+description: Report a reproducible problem in the d&f player break room.
 title: "[Bug] "
 labels: ["bug", "triage"]
 body:
@@ -7,7 +7,7 @@ body:
     id: url
     attributes:
       label: Page URL
-      placeholder: https://knowyourself.cc.cd/...
+      placeholder: https://dfacm.xyz/wellbeing
     validations:
       required: false
   - type: textarea

@@ -1,190 +1,98 @@
-# 认识你自己 · Know Yourself
+# d&f 选手休息站
 
-> **一个安静的中英双语社区。** 分享文字、测评或图像，把此刻的观察留给可能懂你的人；测评结果是这里看见自己的特色方式。
->
-> **A calm, bilingual community.** Share words, assessment results, or images with people who may understand; assessments are this community's distinctive way of seeing yourself.
+[打开休息站](https://dfacm.xyz/wellbeing) · [浏览问卷](https://dfacm.xyz/wellbeing#questionnaires) · [Hydro 接入](integrations/hydro/README.md) · [贡献说明](CONTRIBUTING.md)
 
-[在线体验 / Live demo](https://knowyourself.cc.cd/) · [浏览测评](https://knowyourself.cc.cd/assessments/) · [了解隐私边界](https://knowyourself.cc.cd/privacy/)
+写代码累了、一道题卡住了，或者只是想换个节奏，可以来这里坐一会儿。
 
-[![认识你自己首页：测评与图像札记两条反思路径](./docs/images/know-yourself-home.png)](https://knowyourself.cc.cd/)
+**dfacm-wellbeing** 是 [d&f 算法网](https://dfacm.xyz/) 的选手休息站。它直接嵌入 Hydro，沿用主站的导航、账号入口、背景、页脚和深浅主题；训练与题目页面可以进入休息站，再回到刚才的题目和章节。React 组件也可通过 Next.js 独立运行，方便本地开发与预览。
 
-它不是一个尽量塞满测试的目录，也不会用结果替用户下结论。测评帮助你沿着问题看见倾向；社区允许你用文字、图像或测评结果留下观察。每种表达都只是反思的起点，而不是诊断、治疗建议或固定身份。
+## 可以做什么
 
-## 为什么值得关注
-
-- **一种社区，多种表达方式**：可以分别发布文字、测评结果或图像帖；图像帖本身支持图片、说明文字和图片说明。
-- **精选而不是堆量**：只公开 16 条经过审阅的中英双语路线，覆盖人格、情绪、关系、工作与日常生活。
-- **隐私落实到产品状态**：游客测评数据默认留在浏览器；札记默认私密；图片处理会清除 EXIF、GPS、设备信息和原文件名，并丢弃原始上传。
-- **完整的生产级开源参考**：Next.js 16、React 19、Better Auth、SQLite、Sharp、持久任务队列、内容治理、自托管发布和自动化 smoke test 共同组成可运行的真实系统。
-
-## 当前版本
-
-- **首页即社区**：打开即是统一 Feed——测评、文字与图像三类分享混合呈现，支持类型筛选与排序；完整测评目录位于 `/assessments/`，测评结果是社区的特色内容引擎
-- **16 条公开测评路线**：覆盖 type、dimensions、score 三类评分；193 个内部模块继续按质量逐批审阅
-- **四条结果图像试点**：动物人格、情绪调节、依恋风格和生活满意度使用无内嵌文字的隐喻场景；类型、主导维度或稳定 score-band 决定结果图，缺失或并列结果回退到封面
-- **图像札记**：邮箱已验证的登录用户可以创作包含 1 至 6 张有序图片的私密草稿，设置每图说明、替代文字或装饰标记，并使用自动保存、中断恢复、上传进度、网络中断重传、处理失败替换和键盘排序
-- **不可变公开修订**：发布会创建独立公开快照；后续编辑先留在私密草稿，只有显式“更新公开版”才替换公开修订；取消公开与永久删除是不同操作
-- **统一社区 Feed**：首页与 `/community/` 同源渲染，混合展示测评、文字和图像帖子，并提供类型筛选与排序；旧图像札记通过兼容适配进入图像流，文字帖默认不公开头像
-- **互动与治理**：公开内容支持共鸣、留言和举报；高危举报首次即自动隐藏，普通举报由 3 名独立举报者触发临时隐藏，管理员可恢复或永久下架
-- **账号与验证**：支持邮箱密码账号、验证邮件、忘记密码邮件找回、注册及上传 Turnstile、个人资料、改密、自动同步和账号删除
-- **测评徽章**：完成公开测评后自动获得结果徽章收藏；个人页按测评家族查看变体，最多佩戴 3 枚；佩戴默认不公开，开启后随社区作者行展示，只显示结果标签，不显示分数
-- **本地优先**：游客测评结果默认留在当前浏览器；登录后自动与账号云端数据合并，Storage v3 和既有测评历史协议保持不变
-- **媒体最小化**：只接受静态 JPEG、PNG、WebP；处理后生成 320、960、1600 像素 WebP 变体，清除 EXIF/GPS/设备信息和原文件名，不保留原始上传
-- **自托管发布架构**：standalone 产物包含 Node 应用和媒体 worker；生产需要在自有 VPS 配置 SQLite、持久媒体目录、Caddy 与外部验证/邮件服务
-
-## 体验路线
-
-| 页面 | 作用 |
+| 内容 | 体验 |
 | --- | --- |
-| `/` | 社区统一 Feed：浏览与发布测评、文字、图像分享 |
-| `/assessments/` | 浏览、搜索和筛选 16 条公开测评路线 |
-| `/test/[id]/` | 测评详情、题量、时长、示例问题、收藏和试点视觉 |
-| `/quiz/[type]/` | 答题、进度、键盘操作、未完成会话恢复 |
-| `/result/[type]/` | 结果解读、结果视觉、匿名图像帮助度反馈、分享和重新测评 |
-| `/journal/` | 私密札记库、草稿与已发布状态、账号配额 |
-| `/journal/new/` | 创建图像札记 |
-| `/journal/[id]/edit/` | 编辑、私密预览、公开预览和公开修订管理 |
-| `/journal/[id]/` | 已发布札记详情；隐藏、取消公开或删除后不可公开访问 |
-| `/community/` | 统一浏览和发布测评、文字与图像分享 |
-| `/history/` | 完成记录；游客保存在本机，登录后自动同步 |
-| `/bookmarks/` | 收藏的测评 |
-| `/settings/` | 语言、主题、本地数据导入导出与清理 |
-| `/account/` | 注册、邮箱验证、登录、忘记密码找回、自动同步、个人资料、徽章收藏与佩戴、账号管理 |
-| `/privacy/` | 数据、媒体、公开索引和备份说明 |
-| `/complaints/` | 无需登录的隐私与版权投诉 |
-| `/admin/moderation/` | 环境配置指定管理员使用的治理后台 |
+| 看看远处 | 风景、环境声混音和小憩计时 |
+| 换个心情 | 放下心事、捏泡泡、花瓣上色等轻互动 |
+| 调整节奏 | 呼吸练习、赛前清单和针对做题情境的建议 |
+| 了解自己 | 默认收起的问卷目录，中英切换、前后翻题、结果解读 |
+| 记下感受 | “事实—感受—下一步”复盘，主动保存到当前浏览器 |
 
-已移除的 secondary routes 不再生成：analytics、dashboard、stats、trends、compare、compat 及其他旧内容型页面。旧 URL 不做兼容跳转。
+原 Know Yourself 项目的 **193 份问卷源文件、评分核心和 16 份公开定义**继续保留。公开目录仅展示经过原有审阅的 16 份，不把剩余源文件自动当作已开放或已验证的问卷。原问卷内容与评分保持兼容，界面统一为休息站的使用方式。
 
-## 技术栈
+项目已精简为休息工具与问卷；原独立账号、社区、图像札记、上传、云同步、徽章、统计和 AI 解读及其服务端接口已移除。
 
-- Next.js 16 App Router + React 19 + TypeScript
-- Tailwind CSS v4 + 原生 CSS tokens
-- Better Auth + better-sqlite3
-- Sharp 媒体处理 + 持久 SQLite 任务队列
-- Nodemailer SMTP 验证与重置邮件 + Cloudflare Turnstile
-- 自有 VPS、Node standalone 服务、媒体 worker 与 Caddy HTTPS
+## 本地启动
 
-## 目录结构
+使用 **Node.js 22.6+** 和 npm，依赖版本以 `package-lock.json` 为准。以下命令适用于 PowerShell 7，也可在 Linux shell 中运行：
 
-```text
-src/
-|- app/
-|  |- page.tsx                 # 首页 = 社区统一 Feed
-|  |- assessments/             # 完整测评目录
-|  |- test/[id]/               # 测评详情
-|  |- quiz/[type]/             # 答题
-|  |- result/[type]/           # 结果
-|  |- journal/                 # 札记库、编辑器与公开详情
-|  |- community/               # 统一社区 Feed、文字/测评/图像发布
-|  |- admin/moderation/        # 单一运营管理员后台
-|  |- complaints/              # 无登录投诉
-|  |- account/                 # 注册、验证、登录、找回密码与账号管理
-|  `- api/                     # 认证、同步、札记、治理和指标接口
-|- components/
-|  |- journal/                 # 札记编辑、预览、详情与互动
-|  |- community/               # 统一社区 Feed 与发布器
-|  |- quiz/                    # 答题引擎与测评视觉
-|  `- result/                  # 结果叙事、视觉和反馈
-|- core/quiz/                  # QuizDefinition、媒体契约与评分
-`- lib/
-   |- quiz-definitions/        # 16 个公开测评定义
-   |- tests/                   # 193 个内部测评模块
-   |- server/                  # SQLite、鉴权、札记、治理与邮件
-   `- storage.ts               # know-yourself:v3 snapshot
+```powershell
+git clone https://github.com/11suixing11/dfacm-wellbeing.git
+cd dfacm-wellbeing
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-## 本地开发
+打开 **http://127.0.0.1:3333/**。本地运行无需数据库、邮件服务、账号密钥或 AI 配置。
 
-```bash
-npm install
-npm run dev
+需要查看主站布局时，将 [dfacm-oj](https://github.com/11suixing11/dfacm-oj) 的完整站点工作区放在相邻 `dfacm` 目录，或设置 `DFACM_SITE_ROOT` 指向该目录，然后运行：
+
+```powershell
+npm run preview:site
 ```
 
-另开一个终端启动持久媒体任务：
+打开 **http://127.0.0.1:3335/wellbeing**。该预览读取主仓库 `plugin-dfacm-site-ui/` 的模板与资源，并复用其中的开发依赖；`/training` 和 `/p/P1001` 是用于检查站内往返的固定示例。它没有连接 Hydro 账号、题库和评测服务。主仓库尚未完整收录站点层基线时，请使用已有完整工作区；单独克隆本项目可直接使用 3333 或下述 3334 预览。
 
-```bash
-npm run media:worker
+## 接入 Hydro
+
+```powershell
+npm run package:hydro
+npm run preview:hydro
 ```
 
-打开 `http://localhost:3333/`。默认开发数据库、媒体和备份位于 `.data/`；可通过 `DATABASE_PATH`、`MEDIA_ROOT` 和 `BACKUP_ROOT` 覆盖。媒体 worker 每小时检查一次备份状态，每个 UTC 日期最多创建一个自动快照；`npm run media:backup -- --force` 可用于显式快照测试。
+插件资源预览位于 **http://127.0.0.1:3334/wellbeing**。实际插件产物在 `build/dfacm-wellbeing/`，包含 Hydro 入口、模板、浏览器资源、许可和逐文件 SHA-256 清单。服务器复用现有 Hydro，不运行第二套 Next.js 服务。
 
-要完整测试注册、验证和上传，还需配置：
+发布时核对 `manifest.json`，安装**完整产物目录**，再按实例原有方式注册 addon 并重启。问卷采用按需加载分块，只更新 `station.js` 或 `station.css` 会漏掉必需资源。主站训练和日常题目入口由站点层模板接入，比赛题面保持现有流程。
 
-```dotenv
-BETTER_AUTH_SECRET=replace-with-a-long-random-secret
-BETTER_AUTH_URL=http://localhost:3333
-TURNSTILE_SITE_KEY=...
-TURNSTILE_SECRET_KEY=...
-TURNSTILE_ALLOWED_HOSTNAMES=localhost,127.0.0.1
-SMTP_HOST=...
-SMTP_PORT=587
-SMTP_FROM=...
-SMTP_USER=...
-SMTP_PASSWORD=...
-SMTP_SECURE=false
-JOURNAL_ADMIN_USER_ID=...
-# 实验位：结果页「另一个视角」AI 卡片，key 留空时功能对用户完全隐藏
-AI_INSIGHT_API_KEY=
-AI_INSIGHT_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-AI_INSIGHT_MODEL=deepseek-v4.1-flash
-# 可选：带客户端门禁的中转（如 agentrouter）所需的额外请求头，JSON 对象
-AI_INSIGHT_HEADERS=
-```
+`returnTo` 保留支持的同站题目、训练、工作台等页面的查询参数与锚点，并校验目标范围；不接受的地址回到训练目录。安装、宿主主题、PJAX 生命周期和回退说明见 [Hydro README](integrations/hydro/README.md)，本次接入记录见 [主站嵌入与验收](docs/site-integration-2026-12-11.md)。GitHub Actions 只验证和产出插件，不自动发布生产。
 
-客户端通过运行时 `/api/config/turnstile` 读取 `TURNSTILE_SITE_KEY`；`/api/config/account` 只返回邮箱验证、注册与找回密码是否可用的布尔值，不返回 SMTP 主机、账号或密钥。注册、重发与找回密码接口在运行配置缺失时直接返回 `503`，注册成功后再显式发送验证邮件，因此界面不会把失败投递显示为成功。忘记密码请求由 Turnstile 保护并返回统一响应（不区分邮箱是否已注册），重置邮件链接 30 分钟内一次性有效，重置成功后其他设备的登录状态会被吊销。`NEXT_PUBLIC_TURNSTILE_SITE_KEY` 仅作为本地或旧部署兼容项。`SMTP_USER` 和 `SMTP_PASSWORD` 必须同时提供或同时省略；`JOURNAL_ADMIN_USER_ID` 也可使用兼容变量 `ADMIN_USER_ID`，当前生产设计只配置一个管理员用户 ID。生产密钥只放在服务器环境文件中，不提交到仓库。
+## 数据与旧版本兼容
 
-Turnstile、SMTP、管理员 ID、媒体目录和备份目录都是生产发布的必需运行时配置或验收项。仓库提供相应代码路径，但不能据此推断生产服务器已经填入有效密钥或完成外部服务验证。
+问卷与复盘仅在点击保存后写入当前浏览器。问卷每份保留最近一次明确保存，可恢复或删除；复盘与声音继续沿用已有存储协议。
 
-`AI_INSIGHT_*` 控制实验性「另一个视角」卡片：仅 `attachment-style` 测评的结果页可见，`AI_INSIGHT_API_KEY` 留空时整个功能不渲染。它走任意 OpenAI 兼容 chat 服务，换供应商只改 `AI_INSIGHT_BASE_URL` 与 `AI_INSIGHT_MODEL`（例如硅基流动 `https://api.siliconflow.cn/v1` + `deepseek-ai/DeepSeek-V4-Flash`；接 agentrouter 这类带客户端门禁的中转时，用 `AI_INSIGHT_HEADERS` 以 JSON 传入所需请求头）。数据最小化：请求只携带维度百分比、命中结果与界面语言，不含原始答案或任何账号标识；prompt 由服务端从人工编写的结果文案组装，模型输出经长度与禁词校验后才返回。相关计数落在 `aggregate_events` 的 `ai_insight` 事件（维度与既有指标一致，无个人标识）。生成超时上限默认 25 秒，可用 `AI_INSIGHT_TIMEOUT_MS` 调整（1000–120000）。
+| 数据 | 浏览器存储键 |
+| --- | --- |
+| 问卷回答 | `dfacm:wellbeing:questionnaires:v1` |
+| 本机复盘 | `dfacm:wellbeing:reflections:v1` |
+| 声音混音 | `dfacm:wellbeing:sound-mix:v1` |
 
-## 媒体边界
+独立 Next.js 预览会将旧 `/assessments/`、`/test/[id]/`、`/quiz/[type]/` 和 `/result/[type]/` 问卷地址跳转到对应休息站入口。“读取本机回答”可以主动读取**同源** `know-yourself:v3` 中的有效原始回答，并保留旧数据；只有结果摘要的旧云端记录无法重建回答。
 
-- 每篇札记必须有 1 至 6 张图片；标题、正文和图片说明可选，非装饰图片必须提供 alt
-- 单图最多 8 MiB、25 MP；拒绝 SVG、GIF、动画 WebP、HEIC、远程 URL、损坏文件和 MIME 伪造
-- 每个账号每日最多上传 20 张、公开发布 3 次，总媒体配额 250 MiB；配额与一分钟 API 限流持久化到 SQLite，限流键只保存 SHA-256 摘要
-- 私密变体通过 owner 鉴权 API 读取；公开修订只引用处理后的公开变体
-- 结构化记录存入 SQLite，图片文件不以 BLOB 或 base64 写入数据库
+这些记录不上传问卷服务端，也不关联 Hydro 账号。存储是本机明文，同源脚本与共用浏览器的其他使用者可能读取；更换域名、端口或设备不会自动迁移，清除浏览器数据会删除记录。问卷与文案用于日常自我观察，不提供诊断或治疗。
 
-## 验证命令
+## 开发与验证
 
-```bash
+```powershell
 npm run lint
 npm run typecheck
 npm test
 npm run audit:flagship
 npm run audit:a11y
-npm audit --audit-level=high
 npm run build
 npm run package:standalone
 ```
 
-`npm test` 串行覆盖 registry、三类评分、测评视觉选择、Storage v3、云端 revision、社区、札记媒体与治理、徽章派生与佩戴、Turnstile 运行时配置契约、忘记密码找回链路，以及分享输出。`audit:flagship` 只审阅 16 条公开测评路线；`audit:a11y` 检查静态无障碍约束。发布前仍需按 [QA_CHECKLIST.md](./QA_CHECKLIST.md) 完成浏览器、窄屏、媒体、权限、治理和生产 smoke test。
+`npm test` 覆盖问卷注册、评分、媒体映射、本机存储、休息工具、返回路径以及 Hydro 路由和构建清单。浏览器检查项见 [QA_CHECKLIST.md](QA_CHECKLIST.md)，生产验收范围以发布记录为准。
 
-生产构建产物位于 `.next/standalone/`。部署时由 Node 服务和媒体 worker 处理应用请求及持久任务，Caddy 负责 HTTPS、公开媒体和反向代理；这些生产条件必须按 [deploy/README.md](./deploy/README.md) 配置并验收。`scripts/serve-static.mjs` 仅用于本地静态预览，不是生产入口。
+| 目录 | 职责 |
+| --- | --- |
+| `src/components/wellbeing/` | Next.js 和 Hydro 共用的休息站与问卷界面 |
+| `src/lib/tests/` | 保留的 193 份原问卷内容 |
+| `src/lib/quiz-definitions/`、`src/core/quiz/` | 公开定义、目录与评分核心 |
+| `integrations/hydro/` | Hydro addon 入口、模板和安装说明 |
+| `scripts/` | 构建、预览、问卷审阅和验证 |
+| `docs/` | 精简说明与接入验收记录 |
 
-## 添加测评与视觉
+更多结构信息见 [ARCHITECTURE.md](ARCHITECTURE.md)，设计约定见 [DESIGN.md](DESIGN.md)。
 
-1. 在 `src/lib/tests/<id>.ts` 创建双语测评模块；标准定义放在 `src/lib/quiz-definitions/<id>.ts`。
-2. 在 `src/lib/test-registry.ts` 添加带 `loader` 的注册项。
-3. 如需公开入口，在 `src/lib/core-tests.ts` 明确加入。
-4. 可选 `QuizDefinition.media` 只保存封面、result key 和稳定 score-band ID 到 `QuizVisual` 的映射；不要把图片 URL 写入 `QuizResult` 或历史记录。
-5. 为每张视觉提供固有宽高、双语 alt 和可选焦点，并运行 `npm run test:quiz-media`。
+## 来源与许可
 
-不要另建第二份测试 ID 数组、动态 import map 或页面专用评分逻辑。
-
-## 产品边界
-
-- 游客仍可完成测评；图像札记要求登录且邮箱已验证
-- SMTP 仅用于邮箱验证与忘记密码重置邮件；重置令牌 30 分钟内一次性有效，找回请求响应不区分邮箱是否已注册
-- 首版札记不支持 Markdown、HTML、视频、滤镜、贴纸、自由画布、远程图片或运行时 AI 生图
-- 用户内容只记录所选内容语言，不要求中英双份，也不自动翻译
-- 测评徽章为自愿佩戴（opt-in），默认不公开；只显示结果标签，不构成身份定义
-- 首版不做发布前内容审核或合法敏感内容遮罩；违法内容、未成年人性内容、非自愿私密影像、隐私泄露和明确伤害内容仍可被举报并按治理规则处理
-- 发布内容会立即公开并允许搜索引擎索引；站内取消公开或删除不能撤回第三方缓存
-- 不做 AI 生成解读，不把结果表述为临床诊断、治疗建议或专业评估
-- 不迁移旧 localStorage 数据；继续使用 `know-yourself:v3` 命名空间
-
-## License
-
-MIT
+本仓库由原 `11suixing11/know-yourself` 改名并演进而来，问卷源文件和评分来自该项目；[改造前的历史版本](https://github.com/11suixing11/dfacm-wellbeing/tree/50f022aa1f86b9f5f33cea11f110380ca2f8a532) 可继续查阅。代码沿用 [MIT License](LICENSE)，保留原版权声明。React 等构建依赖的许可随 Hydro 产物一并保留；主站及其其他组件分别遵循各自许可。

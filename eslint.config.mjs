@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "src/lib/tests/**",
     // Local CLI tooling artifacts are not part of the product code.
     ".codely-cli/**",
+    ".tmp-browser/**",
   ]),
 ]);
 

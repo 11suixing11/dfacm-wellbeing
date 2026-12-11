@@ -1,0 +1,33 @@
+name: Validate break room
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run audit:flagship
+      - run: npm run audit:a11y
+      - run: npm run build
+      - run: npm run package:standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dfacm-wellbeing-hydro
+          path: build/dfacm-wellbeing/
+          retention-days: 7

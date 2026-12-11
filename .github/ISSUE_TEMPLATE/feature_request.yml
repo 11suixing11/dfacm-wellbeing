@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an assessment, journal, privacy, accessibility, or platform improvement.
+description: Suggest a break room, questionnaire, accessibility, or Hydro integration improvement.
 title: "[Feature] "
 labels: ["enhancement", "triage"]
 body:
@@ -10,9 +10,9 @@ body:
       options:
         - Quiz content
         - Results page
-        - Image journals
-        - Community and moderation
-        - Account and privacy
+        - Rest tools and soundscapes
+        - Reflection notes and local storage
+        - Hydro integration
         - Accessibility
         - Internationalization
         - Performance

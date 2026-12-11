@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import { QUIZ_CATALOG, type PublicQuizCard } from "@/core/quiz";
-import { HomeFrontPage } from "@/components/home/home-front-page";
-
-/**
- * The catalog stays on the server: the loader functions cannot cross the RSC
- * boundary, and keeping the registry out of the client keeps the homepage
- * bundle light. The homepage receives the sixteen entries as plain cards.
- */
-const cards: PublicQuizCard[] = QUIZ_CATALOG.map((entry) => {
-  const { load, ...card } = entry;
-  void load;
-  return card;
-});
+import { WellbeingStation } from "@/components/wellbeing/wellbeing-station";
+import { ThemeControl } from "@/components/wellbeing/theme-control";
 
 export const metadata: Metadata = {
-  title: { absolute: "认识你自己 | Know Yourself" },
-  description: "有点迷茫，或者就是无聊的时候来做个测评；做完测评，可以看看大家发的帖子，也可以自己发帖，跟社区里的人互动。 A quiz site for when you feel a bit lost or just bored — take an assessment, then read what others post or share your own.",
+  title: { absolute: "选手休息站 | d&f算法网" },
+  description: "做题累了，来这里歇一会儿。看看远山、听听雨声、捏捏泡泡，给小花涂上喜欢的颜色；需要时也可以聊聊做题的感受。",
+  // A local module preview; configure its canonical URL at integration time.
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+  robots: { index: false, follow: false },
 };
 
 export default function HomePage() {
-  return <HomeFrontPage cards={cards} />;
+  return <WellbeingStation themeControl={<ThemeControl />} />;
 }
